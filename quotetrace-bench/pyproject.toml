@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling==1.29.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quotetrace-bench"
+version = "0.1.0"
+description = "Compare release-scoped retrieval strategies on synthetic CPQ support tickets"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["langgraph==1.2.25", "langchain-core>=1.4,<2", "pydantic>=2.7.4,<3"]
+
+[project.scripts]
+quotetrace = "quotetrace.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "pytest-cov", "ruff", "bandit", "hatchling==1.29.0", "twine"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quotetrace"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --cov=quotetrace --cov-branch --cov-report=term-missing --cov-fail-under=100"
+
+[tool.ruff]
+line-length = 100

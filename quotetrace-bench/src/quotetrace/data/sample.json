@@ -1,0 +1,218 @@
+{
+  "runbooks": [
+    {
+      "id": "Q12",
+      "release": "v2",
+      "title": "Bundle option price drift",
+      "text": "Compare the option net amount after changing a parent quantity. Inspect the child quantity multiplier in the bundle trace."
+    },
+    {
+      "id": "Q11",
+      "release": "v1",
+      "title": "Bundle option price drift",
+      "text": "Compare the option net amount after changing a parent quantity. Inspect the legacy option rollup in the bundle trace."
+    },
+    {
+      "id": "C22",
+      "release": "v2",
+      "title": "Callback latency",
+      "text": "Inspect extension duration by correlation ID. Compare callback time with the pricing engine span before escalating a timeout."
+    },
+    {
+      "id": "C21",
+      "release": "v1",
+      "title": "Callback latency",
+      "text": "Group the legacy callback log by cart identifier. Compare extension duration with the request time."
+    },
+    {
+      "id": "A32",
+      "release": "v2",
+      "title": "Asset amendment keeps old discount",
+      "text": "Trace the carried asset adjustment and amendment effective date when a renewal retains an expired discount."
+    },
+    {
+      "id": "A31",
+      "release": "v1",
+      "title": "Asset amendment keeps old discount",
+      "text": "Review the legacy renewal line override when an asset amendment retains an expired discount."
+    },
+    {
+      "id": "T42",
+      "release": "v2",
+      "title": "Usage tier boundary",
+      "text": "Record the consumption quantity and graduated tier threshold. Check which price band includes the boundary value."
+    },
+    {
+      "id": "R52",
+      "release": "v2",
+      "title": "Restored cart missing lines",
+      "text": "Compare restored line identifiers with the saved cart snapshot. Check whether the restore replay contains the removed line."
+    },
+    {
+      "id": "P62",
+      "release": "v2",
+      "title": "Overlapping ramp intervals",
+      "text": "Order schedule segments by start date and check the previous end date for an overlap or gap."
+    },
+    {
+      "id": "W72",
+      "release": "v2",
+      "title": "Waterfall adjustment order",
+      "text": "Compare promotion and manual discount positions in the waterfall breakdown to isolate a sequencing difference."
+    },
+    {
+      "id": "L82",
+      "release": "v2",
+      "title": "Delayed log visibility",
+      "text": "Compare event timestamp against ingestion timestamp. Inspect backlog for the quote correlation identifier."
+    },
+    {
+      "id": "T41",
+      "release": "v1",
+      "title": "Usage tier boundary",
+      "text": "Open the legacy usage matrix and compare the band start with the billed consumption quantity."
+    }
+  ],
+  "cases": [
+    {
+      "id": "bundle-current",
+      "release": "v2",
+      "query": "child multiplier after parent quantity change",
+      "relevant": [
+        "Q12"
+      ]
+    },
+    {
+      "id": "bundle-legacy",
+      "release": "v1",
+      "query": "bundle option price drift",
+      "relevant": [
+        "Q11"
+      ]
+    },
+    {
+      "id": "callback-current",
+      "release": "v2",
+      "query": "extension duration exceeds pricing engine time",
+      "relevant": [
+        "C22"
+      ]
+    },
+    {
+      "id": "callback-legacy",
+      "release": "v1",
+      "query": "which callback log groups by cart identifier",
+      "relevant": [
+        "C21"
+      ]
+    },
+    {
+      "id": "asset-current",
+      "release": "v2",
+      "query": "amendment retained expired discount",
+      "relevant": [
+        "A32"
+      ]
+    },
+    {
+      "id": "asset-legacy",
+      "release": "v1",
+      "query": "renewal line override for an expired asset discount",
+      "relevant": [
+        "A31"
+      ]
+    },
+    {
+      "id": "tiers-current",
+      "release": "v2",
+      "query": "which graduated price band includes the threshold",
+      "relevant": [
+        "T42"
+      ]
+    },
+    {
+      "id": "tiers-legacy",
+      "release": "v1",
+      "query": "where is the legacy usage matrix",
+      "relevant": [
+        "T41"
+      ]
+    },
+    {
+      "id": "restore",
+      "release": "v2",
+      "query": "snapshot replay dropped a line",
+      "relevant": [
+        "R52"
+      ]
+    },
+    {
+      "id": "ramp",
+      "release": "v2",
+      "query": "two schedule segments overlap at the end date",
+      "relevant": [
+        "P62"
+      ]
+    },
+    {
+      "id": "waterfall",
+      "release": "v2",
+      "query": "manual discount precedes the promotion",
+      "relevant": [
+        "W72"
+      ]
+    },
+    {
+      "id": "ingestion",
+      "release": "v2",
+      "query": "why is the ingestion timestamp delayed",
+      "relevant": [
+        "L82"
+      ]
+    },
+    {
+      "id": "typo-only",
+      "release": "v2",
+      "query": "watrfall sequncing",
+      "relevant": [
+        "W72"
+      ]
+    },
+    {
+      "id": "dual-cause",
+      "release": "v2",
+      "query": "callback duration and delayed log ingestion",
+      "relevant": [
+        "C22",
+        "L82"
+      ]
+    },
+    {
+      "id": "dual-price",
+      "release": "v2",
+      "query": "asset discount and waterfall adjustment order",
+      "relevant": [
+        "A32",
+        "W72"
+      ]
+    },
+    {
+      "id": "unknown-topic",
+      "release": "v2",
+      "query": "warehouse forklift vibration sensor",
+      "relevant": []
+    },
+    {
+      "id": "unknown-release",
+      "release": "v3",
+      "query": "bundle option drift",
+      "relevant": []
+    },
+    {
+      "id": "related-no-answer",
+      "release": "v2",
+      "query": "who can approve manual discount exceptions",
+      "relevant": []
+    }
+  ]
+}
