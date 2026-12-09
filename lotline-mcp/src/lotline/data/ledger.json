@@ -1,0 +1,20 @@
+{
+  "lots": [
+    {"id": "SEAL-17", "kind": "component"},
+    {"id": "SEAL-18", "kind": "component"},
+    {"id": "SEAL-19", "kind": "component"},
+    {"id": "KIT-21", "kind": "intermediate"},
+    {"id": "KIT-22", "kind": "intermediate"},
+    {"id": "PUMP-31", "kind": "finished"},
+    {"id": "PUMP-32", "kind": "finished"},
+    {"id": "PUMP-33", "kind": "finished"}
+  ],
+  "events": [
+    {"id": "USE-01", "source": "SEAL-17", "output": "KIT-21"},
+    {"id": "USE-02", "source": "SEAL-17", "output": "KIT-22"},
+    {"id": "USE-03", "source": "KIT-21", "output": "PUMP-31"},
+    {"id": "USE-04", "source": "KIT-22", "output": "PUMP-31"},
+    {"id": "USE-05", "source": "KIT-22", "output": "PUMP-32"},
+    {"id": "USE-06", "source": "SEAL-18", "output": "PUMP-33"}
+  ]
+}

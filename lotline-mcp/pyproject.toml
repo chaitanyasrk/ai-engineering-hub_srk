@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling==1.29.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lotline-mcp"
+version = "0.1.0"
+description = "Read-only manufacturing lot genealogy for AI assistants"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["mcp==2.3.0", "langgraph==1.3.0", "langchain-core>=1.4,<2", "pydantic>=2.7,<3", "scikit-learn>=1.7,<2"]
+
+[project.scripts]
+lotline = "lotline.cli:main"
+lotline-mcp = "lotline.server:main"
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "pytest-cov", "ruff", "bandit", "hatchling==1.29.0", "twine"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lotline"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --cov=lotline --cov-branch --cov-report=term-missing --cov-fail-under=100"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
