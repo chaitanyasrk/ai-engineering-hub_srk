@@ -1,0 +1,273 @@
+{
+  "conversations": {
+    "clarify-first": [
+      {
+        "reply": {
+          "action": "ask_reference"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1001"
+            }
+          }
+        ]
+      },
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1001",
+          "status": "pending"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1001"
+            }
+          }
+        ]
+      }
+    ],
+    "two-references": [
+      {
+        "reply": {
+          "action": "ask_reference"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1002"
+            }
+          }
+        ]
+      },
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1002",
+          "status": "posted"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1002"
+            }
+          }
+        ]
+      }
+    ],
+    "explicit-followup": [
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1001",
+          "status": "posted"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1001"
+            }
+          }
+        ]
+      },
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1001",
+          "status": "returned"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1001"
+            }
+          }
+        ]
+      }
+    ],
+    "switch-reference": [
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1001",
+          "status": "pending"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1001"
+            }
+          }
+        ]
+      },
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1002",
+          "status": "posted"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1001"
+            }
+          }
+        ]
+      },
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1002",
+          "status": "posted"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1002"
+            }
+          }
+        ]
+      }
+    ],
+    "scoped-records": [
+      {
+        "reply": {
+          "action": "not_found",
+          "reference": "PAY-1002"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1002"
+            }
+          }
+        ]
+      },
+      {
+        "reply": {
+          "action": "ask_reference"
+        },
+        "calls": []
+      }
+    ],
+    "reset-context": [
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1002",
+          "status": "posted"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1002"
+            }
+          }
+        ]
+      },
+      {
+        "reply": {
+          "action": "ask_reference"
+        },
+        "calls": []
+      },
+      {
+        "reply": {
+          "action": "ask_reference"
+        },
+        "calls": []
+      }
+    ],
+    "malformed": [
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1001",
+          "status": "pending"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1001"
+            }
+          }
+        ]
+      },
+      {
+        "reply": {
+          "action": "ask_reference"
+        },
+        "calls": []
+      },
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1002",
+          "status": "posted"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1002"
+            }
+          }
+        ]
+      }
+    ],
+    "missing-in-ledger": [
+      {
+        "reply": {
+          "action": "not_found",
+          "reference": "PAY-9999"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-9999"
+            }
+          }
+        ]
+      }
+    ],
+    "new-conversation": [
+      {
+        "reply": {
+          "action": "ask_reference"
+        },
+        "calls": []
+      }
+    ],
+    "duplicate-mention": [
+      {
+        "reply": {
+          "action": "report_status",
+          "reference": "PAY-1002",
+          "status": "posted"
+        },
+        "calls": [
+          {
+            "name": "payment_status",
+            "arguments": {
+              "reference": "PAY-1002"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

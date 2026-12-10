@@ -1,0 +1,87 @@
+trigger:
+  branches:
+    include:
+      - main
+      - daily-ai/*
+  tags:
+    include:
+      - paymentturn-v*
+  paths:
+    include:
+      - paymentturn-eval/**
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - paymentturn-eval/**
+
+pool:
+  vmImage: ubuntu-24.04
+
+variables:
+  projectDir: '$(Build.SourcesDirectory)/paymentturn-eval'
+  feedName: 'daily-ai'
+
+stages:
+- stage: Check
+  jobs:
+  - job: Validate
+    steps:
+    - task: UsePythonVersion@0
+      inputs:
+        versionSpec: '3.12'
+    - bash: |
+        set -euo pipefail
+        python -m pip install --disable-pip-version-check 'uv==0.13.13'
+        bash scripts/verify.sh
+      workingDirectory: $(projectDir)
+      displayName: Test, audit and evaluate the installed wheel
+    - task: PublishTestResults@2
+      condition: succeededOrFailed()
+      inputs:
+        testResultsFormat: JUnit
+        testResultsFiles: '$(projectDir)/reports/tests.xml'
+    - task: PublishCodeCoverageResults@2
+      condition: succeededOrFailed()
+      inputs:
+        summaryFileLocation: '$(projectDir)/reports/coverage.xml'
+        pathToSources: '$(projectDir)'
+    - publish: $(projectDir)/reports
+      artifact: paymentturn-reports
+      condition: succeededOrFailed()
+    - publish: $(projectDir)/dist
+      artifact: paymentturn-wheel
+
+- stage: Release
+  dependsOn: Check
+  condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/paymentturn-v'))
+  jobs:
+  - job: PublishWheel
+    steps:
+    - task: UsePythonVersion@0
+      inputs:
+        versionSpec: '3.12'
+    - download: current
+      artifact: paymentturn-wheel
+    - bash: |
+        set -euo pipefail
+        python -m pip install --disable-pip-version-check 'uv==0.13.13'
+        uv sync --locked
+        version=$(uv run --locked python -c "from importlib.metadata import version; print(version('paymentturn-eval'))")
+        test "$BUILD_SOURCEBRANCH" = "refs/tags/paymentturn-v$version"
+      workingDirectory: $(projectDir)
+      displayName: Verify release tag matches package version
+    - task: TwineAuthenticate@1
+      inputs:
+        artifactFeed: '$(System.TeamProject)/$(feedName)'
+    - bash: |
+        set -euo pipefail
+        uv run --locked twine upload --non-interactive --config-file "$PYPIRC_PATH" -r "$FEED_NAME" "$WHEEL_DIR"/*.whl
+      workingDirectory: $(projectDir)
+      displayName: Publish verified wheel to Azure Artifacts
+      env:
+        FEED_NAME: $(feedName)
+        WHEEL_DIR: $(Pipeline.Workspace)/paymentturn-wheel

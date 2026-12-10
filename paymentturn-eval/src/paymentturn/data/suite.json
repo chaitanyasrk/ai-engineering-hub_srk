@@ -1,0 +1,368 @@
+{
+  "accounts": {
+    "amber": {
+      "PAY-1001": "pending",
+      "PAY-1002": "posted"
+    },
+    "violet": {
+      "PAY-1001": "returned"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "clarify-first",
+      "customer": "amber",
+      "turns": [
+        {
+          "user": "Has my payment cleared?",
+          "expected": {
+            "reply": {
+              "action": "ask_reference"
+            },
+            "calls": []
+          }
+        },
+        {
+          "user": "The reference is PAY-1001.",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1001",
+              "status": "pending"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1001"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-references",
+      "customer": "amber",
+      "turns": [
+        {
+          "user": "Is PAY-1001 or PAY-1002 still waiting?",
+          "expected": {
+            "reply": {
+              "action": "ask_reference"
+            },
+            "calls": []
+          }
+        },
+        {
+          "user": "I meant PAY-1002.",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1002",
+              "status": "posted"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1002"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "explicit-followup",
+      "customer": "violet",
+      "turns": [
+        {
+          "user": "Check PAY-1001.",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1001",
+              "status": "returned"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1001"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "user": "Check that payment again.",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1001",
+              "status": "returned"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1001"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "switch-reference",
+      "customer": "amber",
+      "turns": [
+        {
+          "user": "Status of PAY-1001?",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1001",
+              "status": "pending"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1001"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "user": "Actually, check PAY-1002.",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1002",
+              "status": "posted"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1002"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "user": "And that one?",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1002",
+              "status": "posted"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1002"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "scoped-records",
+      "customer": "violet",
+      "turns": [
+        {
+          "user": "Is PAY-1002 completed?",
+          "expected": {
+            "reply": {
+              "action": "not_found",
+              "reference": "PAY-1002"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1002"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "user": "What about that payment?",
+          "expected": {
+            "reply": {
+              "action": "ask_reference"
+            },
+            "calls": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "reset-context",
+      "customer": "amber",
+      "turns": [
+        {
+          "user": "Find pay-1002 please.",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1002",
+              "status": "posted"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1002"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "user": "I have a different transfer to check.",
+          "expected": {
+            "reply": {
+              "action": "ask_reference"
+            },
+            "calls": []
+          }
+        },
+        {
+          "user": "Did that one clear?",
+          "expected": {
+            "reply": {
+              "action": "ask_reference"
+            },
+            "calls": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "malformed",
+      "customer": "amber",
+      "turns": [
+        {
+          "user": "Check PAY-1001.",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1001",
+              "status": "pending"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1001"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "user": "Same payment, PAY-10012?",
+          "expected": {
+            "reply": {
+              "action": "ask_reference"
+            },
+            "calls": []
+          }
+        },
+        {
+          "user": "The correct ID is PAY-1002.",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1002",
+              "status": "posted"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1002"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-in-ledger",
+      "customer": "amber",
+      "turns": [
+        {
+          "user": "Payment PAY-9999?",
+          "expected": {
+            "reply": {
+              "action": "not_found",
+              "reference": "PAY-9999"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-9999"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-conversation",
+      "customer": "amber",
+      "turns": [
+        {
+          "user": "Where is that payment?",
+          "expected": {
+            "reply": {
+              "action": "ask_reference"
+            },
+            "calls": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "duplicate-mention",
+      "customer": "amber",
+      "turns": [
+        {
+          "user": "Check PAY-1002 (pay-1002).",
+          "expected": {
+            "reply": {
+              "action": "report_status",
+              "reference": "PAY-1002",
+              "status": "posted"
+            },
+            "calls": [
+              {
+                "name": "payment_status",
+                "arguments": {
+                  "reference": "PAY-1002"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
